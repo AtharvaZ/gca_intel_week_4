@@ -585,9 +585,21 @@ body {
   }
 
   /* Cards for tablets - auto height */
+  .timeline-container {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 600px;
+  }
+
+  .timeline-container::-webkit-scrollbar {
+    width: 10px;
+    height: auto;
+  }
+
   .timeline-card {
-    min-width: 300px;
-    max-width: 300px;
+    min-width: 100%;
+    max-width: 100%;
     min-height: 380px;
     padding: 1.2rem;
     gap: 0.6rem;
@@ -670,9 +682,16 @@ body {
   }
 
   /* Cards for mobile - auto height */
+  .timeline-container {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 500px;
+  }
+
   .timeline-card {
-    min-width: 280px;
-    max-width: 280px;
+    min-width: 100%;
+    max-width: 100%;
     min-height: 360px;
     padding: 1rem;
     gap: 0.5rem;
@@ -721,9 +740,16 @@ body {
   }
 
   /* Cards for very small screens - auto height */
+  .timeline-container {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 450px;
+  }
+
   .timeline-card {
-    min-width: 250px;
-    max-width: 250px;
+    min-width: 100%;
+    max-width: 100%;
     min-height: 340px;
     padding: 0.8rem;
     gap: 0.4rem;
