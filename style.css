@@ -1,0 +1,418 @@
+
+   :root {
+    /* Intel signature colors */
+    --intel-blue: #0071C5;
+    --intel-dark-blue: #0053a0;
+    --intel-light-blue: #00C7FD;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --medium-gray: #E0E0E0;
+    --dark-gray: #333333;
+    --text-gray: #555555;
+    
+    /* Spacing */
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+  }
+  
+  /* Body Style*/
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark-gray);
+    background-color: var(--light-gray);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  
+  /* Hero section */
+  .hero {
+    background: linear-gradient(135deg, var(--intel-blue) 0%, var(--intel-dark-blue) 100%);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem var(--spacing-md);
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  
+  .nav-logo {
+    height: 40px;
+    width: auto;
+  }
+  
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+  }
+  
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Hero section*/
+  .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -1px;
+  }
+  
+  .hero-motto {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--intel-light-blue);
+    font-style: italic;
+  }
+  
+  .hero-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 700px;
+    opacity: 0.95;
+  }
+  
+  /* TIMELINE section */
+  .timeline-section {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--white);
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--intel-blue);
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+  }
+  
+  /* Horizontal scroll container */
+  .timeline-container {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    
+    /* Custom scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: var(--intel-blue) var(--medium-gray);
+  }
+  
+  /* Webkit scrollbar styling (Chrome, Safari) */
+  .timeline-container::-webkit-scrollbar {
+    height: 10px;
+  }
+  
+  .timeline-container::-webkit-scrollbar-track {
+    background: var(--medium-gray);
+    border-radius: 5px;
+  }
+  
+  .timeline-container::-webkit-scrollbar-thumb {
+    background: var(--intel-blue);
+    border-radius: 5px;
+  }
+  
+  .timeline-container::-webkit-scrollbar-thumb:hover {
+    background: var(--intel-dark-blue);
+  }
+  
+  /* Timeline cards with transformation */
+  .timeline-card {
+    /* Card sizing and structure - Auto height for full description */
+    min-width: 350px;
+    max-width: 350px;
+    min-height: 420px;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* Flexbox for content layout */
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    
+    /* Transition for smooth transformations */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 2px solid var(--medium-gray);
+  }
+  
+  /* Card hover transformation effects */
+  .timeline-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 113, 197, 0.3);
+    border-color: var(--intel-blue);
+  }
+  
+  /* Card year styling */
+  .card-year {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--intel-blue);
+    margin-bottom: 0.4rem;
+  }
+  
+  /* Card title styling */
+  .card-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin-bottom: 0.4rem;
+  }
+  
+  /* Card image styling */
+  .card-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Image transformation on card hover */
+  .timeline-card:hover .card-image {
+    transform: scale(1.05);
+  }
+  
+  /* Card description text - full visibility */
+  .card-description {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+  }
+  
+  /* horizontal scroll */
+  .scroll-hint {
+    text-align: center;
+    margin-top: var(--spacing-md);
+    color: var(--text-gray);
+    font-size: 1rem;
+    font-style: italic;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  /* Pulse animation for scroll hint */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  
+  /* Responsive design */
+  
+  /* Tablets and smaller screens */
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-motto {
+      font-size: 1.2rem;
+    }
+    
+    .hero-description {
+      font-size: 1rem;
+      padding: 0 1rem;
+    }
+    
+    .nav-links {
+      gap: var(--spacing-sm);
+    }
+    
+    .nav-links a {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+    
+    /* Cards for tablets - auto height */
+    .timeline-card {
+      min-width: 300px;
+      max-width: 300px;
+      min-height: 380px;
+      padding: 1.2rem;
+      gap: 0.6rem;
+    }
+    
+    /* Adjust year size for tablets */
+    .card-year {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    /* Adjust title size for tablets */
+    .card-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    /* Adjust image size for square tablet cards */
+    .card-image {
+      height: 95px;
+    }
+    
+    /* Adjust description text for tablets */
+    .card-description {
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+  }
+  
+  /* Mobile phones */
+  @media (max-width: 480px) {
+    .navbar {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .hero-title {
+      font-size: 2rem;
+    }
+    
+    .hero-motto {
+      font-size: 1rem;
+    }
+    
+    .hero-description {
+      font-size: 0.95rem;
+      padding: 0 0.5rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+    }
+    
+    /* Cards for mobile - auto height */
+    .timeline-card {
+      min-width: 280px;
+      max-width: 280px;
+      min-height: 360px;
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+    
+    /* Adjust year size for mobile */
+    .card-year {
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    /* Adjust title size for mobile */
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    
+    /* Adjust image size for square mobile cards */
+    .card-image {
+      height: 85px;
+    }
+    
+    /* Adjust description text for mobile */
+    .card-description {
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+  }
+  
+  /* Very small screens */
+  @media (max-width: 360px) {
+    .hero-title {
+      font-size: 1.6rem;
+    }
+    
+    .hero-motto {
+      font-size: 0.9rem;
+    }
+    
+    .hero-description {
+      font-size: 0.9rem;
+    }
+    
+    .section-title {
+      font-size: 1.7rem;
+    }
+    
+    /* Cards for very small screens - auto height */
+    .timeline-card {
+      min-width: 250px;
+      max-width: 250px;
+      min-height: 340px;
+      padding: 0.8rem;
+      gap: 0.4rem;
+    }
+    
+    .card-year {
+      font-size: 1.2rem;
+    }
+    
+    .card-title {
+      font-size: 0.9rem;
+    }
+    
+    .card-image {
+      height: 70px;
+    }
+    
+    .card-description {
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+  }
+  
+  /* Large desktops */
+  @media (min-width: 1200px) {
+    /* Larger cards for big screens - auto height */
+    .timeline-card {
+      min-width: 380px;
+      max-width: 380px;
+      min-height: 450px;
+    }
+    
+    .card-image {
+      height: 135px;
+    }
+  }
